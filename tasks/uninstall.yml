@@ -43,6 +43,7 @@
               {{ alloy_container_network }}
           register: alloy_network_deletion_result
           changed_when: alloy_container_network in alloy_network_deletion_result.stdout
+          failed_when: alloy_network_deletion_result.rc != 0 and 'not found' not in alloy_network_deletion_result.stderr
 
     - name: Ensure Alloy path does not exist
       ansible.builtin.file:
