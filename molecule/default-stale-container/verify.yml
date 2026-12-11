@@ -48,10 +48,10 @@
         tasks_from: install
         public: true
 
-    - name: Assert that a Alloy restart is considered necessary
+    - name: Assert that an Alloy restart is considered necessary
       ansible.builtin.assert:
         that: alloy_restart_necessary | bool
-        fail_msg: "A Alloy restart is not considered necessary, even though its configuration changed"
+        fail_msg: "An Alloy restart is not considered necessary, even though its configuration changed"
 
     - name: Install Alloy again, without any configuration changes
       ansible.builtin.include_role:
@@ -59,13 +59,13 @@
         tasks_from: install
         public: true
 
-    - name: Assert that a Alloy restart is still considered necessary
+    - name: Assert that an Alloy restart is still considered necessary
       ansible.builtin.assert:
         that:
           - alloy_restart_necessary | bool
           - alloy_container_stale | bool
         fail_msg: >-
-          A Alloy restart is no longer considered necessary,
+          An Alloy restart is no longer considered necessary,
           even though the running container was created from an older configuration
 
     - name: Install Alloy again, in check mode
@@ -76,12 +76,12 @@
         apply:
           check_mode: true
 
-    - name: Assert that a Alloy restart is still considered necessary in check mode
+    - name: Assert that an Alloy restart is still considered necessary in check mode
       ansible.builtin.assert:
         that:
           - alloy_restart_necessary | bool
           - alloy_container_stale | bool
-        fail_msg: "A Alloy restart is not considered necessary in check mode, even though the running container is stale"
+        fail_msg: "An Alloy restart is not considered necessary in check mode, even though the running container is stale"
 
     - name: Assert that the original Alloy container is still running
       ansible.builtin.command:
@@ -115,12 +115,12 @@
         tasks_from: install
         public: true
 
-    - name: Assert that a Alloy restart is no longer considered necessary
+    - name: Assert that an Alloy restart is no longer considered necessary
       ansible.builtin.assert:
         that:
           - not alloy_container_stale | bool
           - not alloy_restart_necessary | bool
-        fail_msg: "A Alloy restart is considered necessary, even though the running container is up to date"
+        fail_msg: "An Alloy restart is considered necessary, even though the running container is up to date"
 
 - name: Run the default scenario's Alloy verification after the restart
   ansible.builtin.import_playbook: ../default/verify.yml
