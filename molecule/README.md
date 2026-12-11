@@ -43,7 +43,7 @@ pip3 install -r ./molecule/requirements.txt
 
 ## Scenarios
 
-Currently there is one testing scenario available.
+Currently these testing scenarios are available:
 
 ### `default`
 
@@ -57,6 +57,10 @@ The scenario stands up a real Loki as the sink, seeds a log file with a distinct
 - the components the role's configuration defines are loaded and healthy
 - Alloy reads the seeded log file
 - **the seeded line arrives at Loki**, retrieved through Loki's query API under the job label this scenario configured
+
+### `default-stale-container`
+
+Tests that Alloy is still considered to need a restart when its configuration changed, but the service was not restarted afterwards (e.g. because a previous run failed midway).
 
 ## Running
 
