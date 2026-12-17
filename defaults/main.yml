@@ -20,6 +20,8 @@ alloy_data_path: "{{ alloy_base_path }}/data"
 # renovate: datasource=docker depName=grafana/alloy versioning=semver
 alloy_version: v1.22.1
 
+alloy_architecture: amd64
+
 alloy_uid: ""
 alloy_gid: ""
 
