@@ -59,6 +59,7 @@
       loop:
         - "{{ alloy_base_path }}/env"
         - "{{ alloy_base_path }}/labels"
+        - "{{ alloy_config_path }}/config.alloy"
         - "{{ devture_systemd_docker_base_systemd_path }}/{{ alloy_identifier }}.service"
 
 - name: Determine whether Alloy container is stale
